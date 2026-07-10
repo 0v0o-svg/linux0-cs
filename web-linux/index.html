@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Linux - 在线 Linux 系统</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div id="desktop">
+        <!-- 顶部状态栏 -->
+        <div id="top-bar">
+            <div id="start-button">
+                <span>🖥️</span>
+                <span>菜单</span>
+            </div>
+            <div id="clock"></div>
+            <div id="system-tray">
+                <span id="cpu-usage">CPU: 0%</span>
+                <span id="memory-usage">内存：0%</span>
+                <span id="network-status">📶 在线</span>
+            </div>
+        </div>
+
+        <!-- 桌面图标区域 -->
+        <div id="desktop-icons">
+            <!-- 图标将由 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 窗口容器 -->
+        <div id="window-container"></div>
+
+        <!-- 任务栏 -->
+        <div id="taskbar">
+            <div id="taskbar-apps"></div>
+            <div id="taskbar-tray">
+                <span>🔊</span>
+                <span>🔋 100%</span>
+                <span id="taskbar-time"></span>
+            </div>
+        </div>
+
+        <!-- 开始菜单 -->
+        <div id="start-menu" class="hidden">
+            <div class="start-menu-header">
+                <h3>Web Linux</h3>
+                <p>基于 Web 的操作系统</p>
+            </div>
+            <div class="start-menu-search">
+                <input type="text" placeholder="搜索应用程序..." id="app-search">
+            </div>
+            <div class="start-menu-apps" id="start-menu-app-list">
+                <!-- 应用列表将由 JavaScript 动态生成 -->
+            </div>
+            <div class="start-menu-footer">
+                <button id="shutdown-btn">🛑 关机</button>
+                <button id="restart-btn">🔄 重启</button>
+                <button id="settings-btn">⚙️ 设置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/utils.js"></script>
+    <script src="src/apps.js"></script>
+    <script src="src/window-manager.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
