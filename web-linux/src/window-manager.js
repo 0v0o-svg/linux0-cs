@@ -107,9 +107,10 @@ class WindowManager {
             this.activateWindow(windowData.id);
         });
         
-        // 拖动窗口
+        // 拖动窗口 - 使用节流优化
         let isDragging = false;
         let dragOffset = { x: 0, y: 0 };
+        let lastDragFrame = null;
         
         header.addEventListener('mousedown', (e) => {
             if (e.target.classList.contains('window-control')) return;
@@ -123,20 +124,31 @@ class WindowManager {
         document.addEventListener('mousemove', (e) => {
             if (!isDragging) return;
             
-            const newX = e.clientX - dragOffset.x;
-            const newY = e.clientY - dragOffset.y;
+            // 使用 requestAnimationFrame 节流
+            if (lastDragFrame) return;
             
-            // 限制在屏幕范围内
-            const maxX = window.innerWidth - element.offsetWidth;
-            const maxY = window.innerHeight - 100; // 留出任务栏空间
-            
-            element.style.left = `${Math.max(0, Math.min(newX, maxX))}px`;
-            element.style.top = `${Math.max(40, Math.min(newY, maxY))}px`;
+            lastDragFrame = requestAnimationFrame(() => {
+                const newX = e.clientX - dragOffset.x;
+                const newY = e.clientY - dragOffset.y;
+                
+                // 限制在屏幕范围内
+                const maxX = window.innerWidth - element.offsetWidth;
+                const maxY = window.innerHeight - 100; // 留出任务栏空间
+                
+                element.style.left = `${Math.max(0, Math.min(newX, maxX))}px`;
+                element.style.top = `${Math.max(40, Math.min(newY, maxY))}px`;
+                
+                lastDragFrame = null;
+            });
         });
         
         document.addEventListener('mouseup', () => {
             isDragging = false;
             element.style.transition = '';
+            if (lastDragFrame) {
+                cancelAnimationFrame(lastDragFrame);
+                lastDragFrame = null;
+            }
         });
         
         // 窗口控制按钮
