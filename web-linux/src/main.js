@@ -52,6 +52,9 @@ function initDesktopIcons() {
     const desktopIconsContainer = document.getElementById('desktop-icons');
     if (!desktopIconsContainer) return;
     
+    // 使用文档片段优化 DOM 操作
+    const fragment = document.createDocumentFragment();
+    
     // 获取常用应用作为桌面图标
     const favoriteApps = Apps.getFavorites();
     
@@ -77,8 +80,10 @@ function initDesktopIcons() {
             iconEl.style.background = 'rgba(255, 255, 255, 0.3)';
         });
         
-        desktopIconsContainer.appendChild(iconEl);
+        fragment.appendChild(iconEl);
     });
+    
+    desktopIconsContainer.appendChild(fragment);
 }
 
 /**
@@ -191,26 +196,34 @@ function initTaskbar() {
  * 初始化系统监控
  */
 function initSystemMonitor() {
-    // 模拟 CPU 和内存使用率更新
-    function updateSystemStats() {
-        const cpuUsage = document.getElementById('cpu-usage');
-        const memoryUsage = document.getElementById('memory-usage');
-        
-        if (cpuUsage) {
-            // 生成随机但合理的 CPU 使用率
-            const cpu = Math.floor(Math.random() * 30) + 5;
-            cpuUsage.textContent = `CPU: ${cpu}%`;
+    // 使用 requestAnimationFrame 优化更新频率
+    let lastUpdate = 0;
+    const updateInterval = 5000; // 5 秒
+    
+    function updateSystemStats(timestamp) {
+        if (!lastUpdate || timestamp - lastUpdate >= updateInterval) {
+            const cpuUsage = document.getElementById('cpu-usage');
+            const memoryUsage = document.getElementById('memory-usage');
+            
+            if (cpuUsage) {
+                // 生成随机但合理的 CPU 使用率
+                const cpu = Math.floor(Math.random() * 30) + 5;
+                cpuUsage.textContent = `CPU: ${cpu}%`;
+            }
+            
+            if (memoryUsage) {
+                // 生成随机但合理的内存使用率
+                const mem = Math.floor(Math.random() * 20) + 30;
+                memoryUsage.textContent = `内存：${mem}%`;
+            }
+            
+            lastUpdate = timestamp;
         }
         
-        if (memoryUsage) {
-            // 生成随机但合理的内存使用率
-            const mem = Math.floor(Math.random() * 20) + 30;
-            memoryUsage.textContent = `内存：${mem}%`;
-        }
+        requestAnimationFrame(updateSystemStats);
     }
     
-    updateSystemStats();
-    setInterval(updateSystemStats, 5000);
+    requestAnimationFrame(updateSystemStats);
 }
 
 /**
